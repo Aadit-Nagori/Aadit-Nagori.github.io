@@ -236,7 +236,7 @@
     <h1 class="statement">I build the systems behind decisions.</h1>
 
     <p class="lede">
-      Loan quotes, underwriting models, and the pipelines that keep them running.
+      Insurance quoting, underwriting models, and the pipelines that keep them running.
       Right now I work at <b>AllDigital Specialty</b> in Princeton on insurance software,
       and I'm building an open-source code reviewer that is meant to teach rather than
       hand over the fix.
@@ -244,9 +244,8 @@
 
     <ul class="links">
       <li><a href="https://github.com/Aadit-Nagori">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/aadit-nagori-a59374220/">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/aadit-nagori">LinkedIn</a></li>
       <li><a href="mailto:aadit.n.nagori@gmail.com">aadit.n.nagori@gmail.com</a></li>
-      <!-- Replace assets/Resume_Aadit_Nagori.pdf in the repo with the new PDF before publishing. -->
       <li><a href="assets/Resume_Aadit_Nagori.pdf">Résumé (PDF)</a></li>
     </ul>
   </header>
@@ -258,33 +257,28 @@
       <div class="when"><span>In progress</span><span>2026</span></div>
       <div class="what">
         <h3>A code reviewer that withholds the answer</h3>
-        <p class="role">Open source, Python and GitHub Actions</p>
+        <p class="role">Open source, Python, GitHub Actions and LLM APIs</p>
         <p>
-          Every AI review tool optimises for merging quickly: it finds the problem and hands
+          Most AI review tools optimise for merging quickly: they find the problem and hand
           you the patch. That works for the codebase and does nothing for the person. This one
-          names the defect and the principle behind it, then keeps the fix collapsed so the
-          developer opens it only after thinking. It caps itself at five findings per pull
-          request and skips anything the repository's own linter already reports.
-        </p>
-        <p>
-          It also remembers. Findings are logged across pull requests, so it can tell you that
-          error handling has come up in seven of your last twelve — which is what a human
-          mentor notices and no review bot tracks.
+          is a GitHub Action for reviewing junior engineers' pull requests, designed to name
+          each defect and the principle behind it, then keep the fix collapsed so the developer
+          opens it only after thinking. It is designed to cap itself at five findings per pull
+          request and skip anything the repository's own linter already reports.
         </p>
         <details>
           <summary>How it's put together</summary>
           <p>
-            Mostly a deterministic pipeline rather than an agent: context assembly, one
-            structured model call, validation, publish. The single agentic step lets the model
-            request files outside the diff, since you can't know in advance which ones it will
-            need. Every finding has to ground itself in specific lines or it gets dropped —
-            a confidently wrong question is worse than a wrong patch when the reader can't yet
-            tell the difference. Prompt iteration runs through a replay harness over already
-            merged pull requests, measuring grounding and agreement with the human reviewers
-            who were there first.
+            The design is a deterministic pipeline with a single agentic step: context
+            assembly, one structured model call, validation, publish. The agentic step is meant
+            to let the model request files outside the diff, since you can't know in advance
+            which ones it will need. Findings are meant to ground themselves in specific lines
+            or be dropped — a confidently wrong question is worse than a wrong patch when the
+            reader can't yet tell the difference. A replay-harness evaluation over already
+            merged pull requests is planned.
           </p>
         </details>
-        <!-- Add the repo link here once it's public. -->
+        <p class="tools"><a href="https://github.com/Aadit-Nagori/mentor">Repository</a></p>
       </div>
     </div>
   </section>
@@ -293,21 +287,25 @@
     <h2>Work</h2>
 
     <div class="entry">
-      <div class="when"><span>Jun 2025 – now</span><span>Princeton, NJ</span></div>
+      <div class="when"><span>Jun 2025 – now, full-time</span><span>Oct – Dec 2024, part-time</span><span>Princeton, NJ</span></div>
       <div class="what">
         <h3>AllDigital Specialty</h3>
         <p class="role">Assistant Software Developer</p>
         <p>
-          Client-facing web application backed by the company's proprietary AI systems — I own
-          features end to end, from the Python API through the React interface and out to release.
+          Building and maintaining the Python API server that serves the company's task-specific
+          decision-tree models for quoting, risk assessment, rating, document generation and
+          policy issuance.
         </p>
         <p>
-          Built an internal reporting platform that replaced a manual process and cut report
-          turnaround roughly fivefold. Currently leading a refactor of the loan-quote engine —
-          quote generation, database updates, request queueing — so adding a new insurance
-          carrier stops being a code change.
+          Built an internal reporting platform (Python, MongoDB, React) that replaced a manual
+          process and cut turnaround time 5x across three recurring weekly reports.
         </p>
-        <p class="tools">Python, React, MongoDB, JavaScript</p>
+        <p>
+          Built a reporting service (Python, Salesforce CLI, Microsoft Graph) that pulls
+          Salesforce data on a schedule and publishes five weekly reports to SharePoint,
+          saving ~20 hours a week.
+        </p>
+        <p class="tools">Python, MongoDB, React (reporting platform), Salesforce CLI, Microsoft Graph</p>
       </div>
     </div>
 
@@ -317,14 +315,12 @@
         <h3>Nucsoft</h3>
         <p class="role">Software Development Intern</p>
         <p>
-          Built a loan underwriting service that automated approval decisions and cut manual
-          review effort by over 60%, using XGBoost, logistic regression and deep neural networks.
-          Each model sat behind a REST API, with a retraining pipeline that redeployed updated
-          models without anyone touching it.
+          Prototyped a potential loan-underwriting product, comparing XGBoost, logistic
+          regression and neural networks for each loan type in Python. Shipped a REST API for
+          each model and an automated retraining and redeployment pipeline.
         </p>
         <p>
-          Consolidated the separate per-loan-type models behind one web app so underwriters
-          worked from a single interface instead of several.
+          Consolidated the per-loan-type models behind a single web app.
         </p>
         <p class="tools">Python, Flask, AngularJS, XGBoost</p>
       </div>
@@ -349,29 +345,33 @@
     <h2>Earlier projects</h2>
 
     <div class="entry">
-      <div class="when"><span>Research</span><span>RPI</span></div>
+      <div class="when"><span>Research · RPI</span><span>Prof. Yinan Wang</span></div>
       <div class="what">
         <h3>Anomaly detection in 3D point clouds</h3>
         <p>
-          Co-authored a paper adapting established 2D anomaly-detection techniques to find
-          geometric anomalies in high-resolution three-dimensional point clouds.
+          Third author on <cite>Unsupervised Anomaly Detection Using 3D Point Cloud Data for
+          Model-Free Products</cite>, published in the proceedings of the ASME 2024 International
+          Manufacturing Science and Engineering Conference (MSEC 2024).
         </p>
-        <p class="tools">PyTorch, Python, TensorFlow</p>
-        <!-- Add the paper link (arXiv or venue) here. -->
+        <p>
+          Built and labeled, in CloudCompare, the 3D point-cloud dataset used to train and
+          evaluate the model.
+        </p>
+        <p class="tools">CloudCompare</p>
+        <!-- TODO: paper link -->
       </div>
     </div>
 
     <div class="entry">
-      <div class="when"><span>Personal</span></div>
+      <div class="when"><span>Deep Learning course</span><span>Team of three</span></div>
       <div class="what">
-        <h3>Procedural dungeon generator</h3>
+        <h3>MAIth: LLM proof generation and self-evaluation</h3>
         <p>
-          Generates 2D terrain and cave systems for platformers from Voronoi diagrams and
-          Delaunay triangulation, then fills them probabilistically to carve something
-          actually explorable.
+          Generated GPT-4o proofs for all 2,276 theorems in Lean's Mathlib, prompt-engineering
+          for Lean's strict syntax. GPT-4o accepted only 51.4% of its own Lean-verified proofs,
+          showing model self-evaluation cannot replace independent verification.
         </p>
-        <p class="tools">C++, CGAL</p>
-        <!-- Confirm which repo this lives in and link it here. -->
+        <p class="tools">Python, Lean, GPT-4o API</p>
       </div>
     </div>
 
@@ -393,9 +393,10 @@
     <h2>Stack</h2>
     <dl>
       <dt>Languages</dt><dd>Python, C++, Java, C#, C, SQL, JavaScript</dd>
-      <dt>Backend and web</dt><dd>Flask, REST APIs, React, MongoDB, Firebase, Git, Linux</dd>
+      <dt>Backend and web</dt><dd>Flask, REST APIs, React, MongoDB, Firebase</dd>
       <dt>Machine learning</dt><dd>PyTorch, TensorFlow, XGBoost, NumPy</dd>
-      <dt>Education</dt><dd>B.S. Computer Science, Rensselaer Polytechnic Institute, 2025</dd>
+      <dt>Tooling</dt><dd>Git, Linux</dd>
+      <dt>Education</dt><dd>B.S. Computer Science, Rensselaer Polytechnic Institute, May 2025. Magna cum laude, GPA 3.80/4.00, Dean's Honor List.</dd>
     </dl>
   </section>
 
